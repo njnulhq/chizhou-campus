@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>池州学院云校园 · 漫游与游戏</title>
+<meta name="theme-color" content="#072f36"><meta name="description" content="走进池州学院云校园，体验校园公交、校园生活与卡丁车。非官方互动演示。"><link rel="icon" href="badge.svg"><style>
+*{box-sizing:border-box}body{margin:0;color:#193427;background:#cbdfef;font:14px/1.65 "Microsoft YaHei",sans-serif}canvas{position:fixed;inset:0;touch-action:none}header,section,footer,aside{position:fixed;z-index:1;display:flex;gap:8px;align-items:center}header{left:24px;top:20px}strong{font-size:19px;letter-spacing:1px}small{display:block;font-size:12px}button,select,article{background:#fffffff2;color:inherit;border:1px solid #21443725;border-radius:9px;font:inherit;box-shadow:0 3px 18px #132d3512}button,select{padding:8px 14px;cursor:pointer}button:hover,.on{background:#144c40;color:white}section{right:24px;top:24px}aside{left:24px;bottom:82px}article{width:302px;padding:17px}article img{width:100%;display:block;border-radius:6px;margin:9px 0 4px;cursor:zoom-in}h2{font-size:21px;margin:3px 0}p{margin:8px 0 0;font-size:13px}b{color:#387963;font-size:12px}footer{bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap}select{max-width:255px}dialog{padding:8px;border:0;border-radius:12px;max-width:95vw}dialog img{max-height:90vh;max-width:100%;display:block}dialog::backdrop{background:#0f272dde}.hide header,.hide section,.hide aside,.hide footer{display:none}#msg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;padding:15px;background:white;border-radius:8px}
+@media(max-width:850px){header{left:10px;top:6px}section{top:68px;left:10px;right:auto}aside{left:10px;bottom:67px}article{width:243px;padding:10px}article img{max-height:105px;object-fit:cover}footer{gap:3px}select{max-width:150px}button{padding:7px}#hint{display:none}}
+
+header,section,footer,#readout{border-radius:16px;padding:9px 13px;background:#fcfff9eb;box-shadow:0 6px 22px #13271e20;backdrop-filter:blur(12px)}
+header{padding:11px 18px}section{top:20px}section button,footer button,select{border:none;box-shadow:none;background:#edf3ec;padding:7px 12px}
+button.on,button:hover{color:white;background:#136958}footer{bottom:21px}
+#readout,#map{position:fixed;z-index:2;display:none}
+#readout{left:24px;bottom:104px;min-width:280px;padding:14px 20px}
+#meter{float:right;margin-left:16px;font-variant-numeric:tabular-nums;color:#a14d26}
+#map{width:175px;height:175px;left:auto;right:24px;top:auto;bottom:104px;cursor:pointer;border:4px solid #fbfff4;border-radius:50%;box-shadow:0 4px 16px #14271944}
+#map.big{width:min(68vw,65vh);height:min(68vw,65vh);border-radius:14px}
+.roam:not(.hide) #readout,.roam:not(.hide) #map{display:block}
+.roam .air,.hide #readout,.hide #map{display:none}aside{bottom:105px}
+@media(max-width:1070px){section{top:121px;right:auto;left:24px;max-width:95vw;flex-wrap:wrap}section button,footer button,select{padding:6px;font-size:12px}#map{width:120px;height:120px}#readout{bottom:82px;font-size:12px;max-width:54vw}header{top:12px;left:24px}footer{max-width:99vw;overflow:auto;gap:4px}}
+#action{background:#103f39f5;color:#fff;position:fixed;bottom:108px;left:50%;transform:translateX(-50%);border-radius:25px;border:1px solid #ffffff47;padding:10px 20px;z-index:3;font-weight:600;display:none}
+.roam:not(.hide) #action{display:block}#action:hover{background:#176550}
+@media(max-width:1050px){#action{bottom:221px}#readout{max-width:60vw}}
+</style><button id="action" onclick="gateNear()?swipe():swap()">E 上车</button>
+<style>
+#playPortal,#party button,#join11 button{font:600 14px/1.4 "Microsoft YaHei",sans-serif;cursor:pointer;transition:.15s}
+#playPortal{position:fixed;top:128px;left:24px;z-index:3;border:none;color:white;background:#153f39;padding:12px 18px;border-radius:15px;box-shadow:0 5px 24px #062b3330}
+#playPortal span{font-size:17px;color:#b3fa82;margin-right:9px}#playPortal:hover{background:#077562}
+#join11,#party{display:none}#join11.show{display:grid;position:fixed;inset:0;z-index:20;background:#071d2f70;backdrop-filter:blur(6px);place-items:center}
+#sheet11{background:#f6fbf7;border-radius:24px;max-height:91vh;overflow:auto;width:min(435px,94vw);box-shadow:0 18px 85px #0a263c4d;padding:24px}
+#join11 h2{font-size:26px;letter-spacing:1px}#sheet11 label,#sheet11 p{display:block;margin:13px 0;color:#435f60}
+#sheet11 input{border:1px solid #c8d9d5;background:white;border-radius:10px;padding:12px;font:inherit;width:100%;display:block;margin-top:5px}
+#sheet11 .primary,#party .primary{background:#106453;color:white;border:0}
+#join11 .primary{padding:13px;width:100%}#invite11{text-align:center}#invite11 img{background:white;width:186px;max-width:90%;display:block;margin:12px auto}#invite11 input{font-size:12px;margin-bottom:8px}#join11 button:hover{background:#ceeada;color:#123}
+#warning11{color:#bd4521;font-size:13px;min-height:20px}
+.party header,.party section,.party aside,.party footer,.party #readout,.party #action,.party #playPortal,.hide #playPortal{display:none!important}
+.party #party{display:block;position:fixed;inset:0;z-index:4;pointer-events:none;color:#f6fff9}
+#party button{pointer-events:auto;background:#132f35ed;border:1px solid #d6ffff3d;color:#f1fff8;border-radius:12px;padding:10px 15px}
+#party button:hover{background:#21665d}
+#party [hidden],#join11 [hidden]{display:none!important}
+#party .accent{color:#152e28;background:#bbef84;border-color:#bbef84}
+#pane11,#buttons11,#foot11,#goal11,#stick11{position:absolute;display:flex;gap:7px;flex-wrap:wrap}
+#pane11{top:18px;left:18px;background:#0a2732df;border-radius:18px;padding:16px;min-width:220px;max-width:300px;flex-direction:column;gap:4px;border:1px solid #e1fffc29}
+#count11{color:#acedd7;font-size:12px}#rank11{white-space:pre-line;line-height:1.55;font-size:13px;max-height:30vh;overflow:auto;pointer-events:auto}
+#buttons11{top:18px;right:18px;justify-content:flex-end;max-width:55vw}
+#foot11{bottom:24px;left:50%;transform:translateX(-50%);justify-content:center;width:max-content;max-width:94vw}
+#goal11{top:96px;left:50%;transform:translateX(-50%);padding:10px 20px;background:#0a2636e8;font-weight:600;border-radius:22px;text-align:center;justify-content:center;max-width:48vw}
+#tip11{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);color:white;text-shadow:0 1px 5px #000;background:#112633a3;padding:6px 14px;border-radius:12px;text-align:center;width:max-content;max-width:80vw}
+#stick11{display:none;pointer-events:auto;touch-action:none}
+#stick11 button{touch-action:none;user-select:none}
+#labels11>div{position:absolute;text-shadow:0 1px 2px #122629;transform:translate(-50%,-110%);border-radius:14px;background:#102d39cf;color:white;padding:3px 11px;white-space:nowrap}
+.party #map:not(.big){right:18px;bottom:18px;width:147px;height:147px}
+@media(max-width:1090px){#playPortal{left:auto;right:15px;top:18px}body:not(.party) section{top:123px;left:12px;right:auto;max-width:94vw;flex-wrap:wrap}#pane11{min-width:150px;padding:10px}#goal11{top:144px}}
+@media(pointer:coarse),(max-width:800px){
+#stick11{bottom:22px;left:12px;display:grid;grid-template-columns:repeat(3,44px);gap:3px}
+#stick11 button{height:45px;padding:0}#stick11 button:first-child{grid-column:2}#stick11 button:nth-child(2){grid-column:1}
+#party button{padding:8px;font-size:12px}#buttons11{right:8px;top:8px;max-width:49vw}#pane11{top:8px;left:8px;max-width:46vw;min-width:0}#pane11 strong{font-size:15px}#count11,#rank11{font-size:11px}#rank11{max-height:62px}#foot11{bottom:18px;left:auto;right:8px;transform:none;max-width:55vw;justify-content:flex-end}#goal11{top:31%;max-width:87vw;width:max-content;font-size:12px;padding:7px 11px}#tip11{bottom:134px;font-size:11px}
+.party #map:not(.big){height:87px;width:87px;right:9px;bottom:153px}
+#playPortal{font-size:13px;top:18px;right:9px;padding:9px}header{padding:8px}header small{font-size:10px}header strong{font-size:15px}}
+@media(max-height:550px){.party #map:not(.big){display:none}#goal11{top:24%;max-width:44vw}#tip11{bottom:83px}#rank11{max-height:48px}}
+@media(max-width:800px){#foot11{gap:4px}#tip11{bottom:150px}#sheet11{padding:17px}#party button{font-size:11px}#goal11{max-width:90vw}#playPortal{top:89px;right:12px}}
+@media(max-width:370px){#playPortal{top:88px;font-size:11px;padding:6px}}
+</style>
+<button id="playPortal" onclick="portal11()"><span>✦</span>游戏空间　›</button>
+<div id="join11"><div id="sheet11">
+<button style="float:right" onclick="close11()">关闭</button>
+<small style="color:#1f8274;letter-spacing:2px">池州学院云校园　/　校园派对</small><h2 id="title11">游戏空间</h2>
+<div id="entry11"><p>在南门广场集合。一起逛校园、放烟花，也可以挑战抓人躲猫猫和四站打卡竞速。</p>
+<label>昵称<input id="name11" placeholder="输入昵称，最多 10 字" maxlength="10" autocomplete="off"></label>
+<button id="start11" class="primary" onclick="enter11()">进入大厅</button></div>
+<div id="invite11" hidden><img id="qr11" alt="本房间二维码"><input readonly id="link11" onclick="this.select()"><button onclick="copy11()">复制邀请链接</button></div>
+<p id="guide11"></p><div id="warning11"></div>
+</div></div>
+<div id="party">
+<div id="pane11"><small id="count11"></small><strong id="mode11"></strong><div id="rank11"></div></div>
+<div id="buttons11"><button id="tag11" class="accent" onclick="select11('tag')">抓人躲猫猫</button><button id="race11" class="accent" onclick="select11('race')">打卡竞速</button><button id="back11" onclick="select11('lobby')">回大厅</button><button onclick="portal11()">邀请</button><button onclick="exit11()">返回校园</button></div>
+<div id="labels11"></div><div id="goal11"></div><div id="tip11"></div>
+<div id="stick11"><button data-k="KeyW">▲</button><button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button></div>
+<div id="foot11"><button id="dash11" class="accent" onclick="event11('dash')">冲刺 Q</button><button id="hide11" onclick="event11('cloak')">隐身 C</button><button id="smoke11" onclick="event11('smoke')">烟雾 X</button><button id="jump11" onclick="event11('jump')">跳跃</button><button id="chat11" onclick="chat11()">聊天</button><button id="hello11" onclick="event11('hello')">招手</button><button id="like11" onclick="event11('like')">点赞</button><button id="outfit11" onclick="event11('outfit')">换装</button><button id="fire11" onclick="event11('fire')">烟花</button><button id="photo11" onclick="photo11()">合影</button></div>
+</div>
+<header><div><strong>池州学院云校园</strong><span class="tag20">示意模型</span><small>无人机航拍实景三维 · 测绘遥感教学使用</small><small id="status">读取 Blender 网格中</small></div></header>
+<section><button id="walk" onclick="change('walk')">步行</button><button id="ride" onclick="change('ride')">电动车</button><button id="orbit" onclick="change('orbit')">航拍</button><button onclick="place(64)">智能信息大楼</button><button onclick="place(73)">升旗台</button><button onclick="place(24)">停车场</button><button onclick="findCar()">找汽车</button><button onclick="change('orbit');overview(2)">全校</button><button class="air" onclick="pitch=1.565;dirty=true">俯视</button></section>
+<div id="readout"><b id="meter"></b><strong id="location">南大门</strong><small id="help"></small><small>F 刷卡　M 地图　R 复位　滚轮调远近　H 隐藏</small></div><canvas id="map" width="384" height="384" onclick="mapSize()"></canvas>
+<aside><article id="card"></article></aside>
+<footer><button onclick="step(-1)">上一处</button><select id="list"></select><button onclick="step(1)">下一处</button><button onclick="place(0)">南门</button><button onclick="place(1)">图书馆</button><button onclick="place(current)">复位</button><button class="air" onclick="toggle()">图卡</button></footer>
+<dialog onclick="this.close()"><img></dialog><div id="msg" role="status">
+ <div id="arrival28">
+ <svg viewBox="0 0 360 126" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+ <circle cx="240" cy="47" r="36" fill="#ffd696" stroke="none"/>
+ <path fill="#1f625d" stroke="none" d="M0 97Q62 37 142 82T280 65Q322 36 360 67V123H0"/>
+ <path fill="#124e49" stroke="none" d="M0 82Q49 43 153 92T360 78V126H0"/>
+ <path fill="#103e3f" d="M29 111v-7h28V66h37V50h172v16h37v38h28v7z"/>
+ <path d="M105 104V63h150v41M56 75h36v29H56m248-29h-36v29h36M29 104h302M129 104V74h102v30M111 49v-5h138v5M73 76v28m213-28v28M176 74v30m8-30v30M5 116h350"/>
+ <path d="M19 97V78m0 15c-23-11-1-38 0-41 2 5 22 28 0 41m319 5V80m0 11c-17-11-2-32 0-35 2 5 17 24 0 35"/>
+ </svg>
+ <h1>池州学院云校园</h1><div class="note28">校园漫游　·　生活体验　·　游戏空间</div>
+ <div class="rail28"><div id="bar28"></div></div>
+ <div id="state28">正在准备校园场景…</div><button hidden id="retry28" onclick="location.reload()">重新加载</button>
+ </div>
+</div>
+<script>
+let bytes28=0
+const touch28=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches
+if(touch28)document.documentElement.classList.add('mobile28')
+function load28(n){bytes28+=n;let progress=Math.min(100,Math.floor(bytes28*100/19522805));document.getElementById('bar28').style.width=progress+'%';document.getElementById('state28').textContent=progress===100?'正在生成三维场景…':'加载校园模型　'+progress+'%'}
+function fail28(msg){if(!document.getElementById('state28'))return;document.getElementById('state28').textContent=typeof DecompressionStream==='undefined'?'请使用新版 Safari、Chrome 或 Edge 打开':String(msg||'加载未完成，请检查网络或浏览器的 WebGL 支持').slice(0,95);document.getElementById('retry28').hidden=false}
+window.addEventListener('error',()=>fail28())
+</script>
+
+<link rel="stylesheet" href="mobile.css?v=08de5bc027af"><script defer src="three.min.js?v=675d4867df63" onerror="fail28()"></script><script defer src="campus.js?v=e0c967c0296b" onerror="fail28()"></script></html>
