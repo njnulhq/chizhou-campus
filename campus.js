@@ -1763,7 +1763,7 @@ function apply17(dt){
  hero.gesture17(k,t);if(k==='eat')chew22(t,w);shadow.visible=false;dirty=true
  $('info12').textContent=title+' · Esc 起身'
  task15=[k==='sit'?'随堂答题':k==='pc'?'使用电脑':'起身',k==='sit'?lesson15:k==='pc'?()=>popup15('<h2>宿舍电脑</h2><button onclick="shelf15()">电子书架</button><button onclick="lesson15()">课程练习</button>'):reset17]
- $('act12').hidden=false;$('act12').textContent=task15[0]+' · T'
+ $('act12').hidden=false;$('act12').textContent=task15[0]+(touch28?'':' · T')
 }
 function inside17(l,p){
  let i=l.index,x=p.x-2100,z=p.z-2100
@@ -1981,7 +1981,7 @@ function interactions15(l,p,dt){
  if(G.on||mode!=='walk'){if(game15)stop15();return}
  if(!l.room&&!game15)for(let [i,[x,z]] of courts15.entries())if(Math.hypot(x-p.x,z-p.z)<(i?12:23)&&p.z>z+1)task15=[i?'投篮挑战':'射门挑战',()=>sports15(i,false)]
  if(l.room)inside17(l,p)
- if(l.room||task15){$('act12').hidden=!task15;$('act12').textContent=task15?task15[0]+' · T':''}
+ if(l.room||task15){$('act12').hidden=!task15;$('act12').textContent=task15?task15[0]+(touch28?'':' · T'):''}
  if(game15){dirty=true;sportTick15(dt)}
 }
 // 按材质分组，使用世界坐标纹理，不需要额外下载贴图
@@ -3126,7 +3126,7 @@ function scene12(dt){
  if(duty16)action='';else if(p.car)action=l.seat?'切回跟车视角':'切到车内视角'
  if(l.run&&!game)msg+='  按住 Shift 跑步 · '+Math.floor(l.meters)+' / 2000 米 · '+Math.floor(l.secs)+' 秒'
  if(l.done.has('完成校园跑'))msg+='  2 km 已达标'
- l.action=action;$('act12').hidden=!action;$('act12').textContent=action+'  T'
+ l.action=action;$('act12').hidden=!action;$('act12').textContent=action+(touch28?'':'  T')
  $('info12').textContent=msg+(l.food?' · 鱼群聚拢':l.petTime?' · 好感提升':'')+(diary14.xp?' · 成长值 '+diary14.xp:'');tick14(dt);interactions15(l,p,dt)
 }
 function inside12(x,z,p){let yes=false;for(let i=0,j=p.length-1;i<p.length;j=i++){
@@ -4049,7 +4049,7 @@ function busTime22(dt){
  if(b||duty16){
   let s=['跟车','乘客','司机'][X.view]
   text=b?(b.big?'公交 · ':'观光车 · ')+(b.stop?routes16[b.index][0]+'站 · '+Math.ceil(b.left)+' 秒发车':'下一站 · '+routes16[b.next][0]+'　'+Math.ceil(b.left)+' 秒'):'司机模式 · 环线'
-  cmd='<button onclick="cycle22()">V　'+s+'视角</button>'+(b?'<button onclick="getOff22()">'+(b.stop?'E 下车':X.exit?'E 取消下车':'E 下站下车')+'</button>':'')
+  cmd='<button onclick="cycle22()">'+(touch28?'':'V　')+s+'视角</button>'+(b?'<button onclick="getOff22()">'+(b.stop?'E 下车':X.exit?'E 取消下车':'E 下站下车')+'</button>':'')
  }else if(on&&!active&&mode==='walk'&&!X.scene&&!pose17){
   let i=stops16.findIndex(s=>Math.hypot(s.wait22[0]-player.x,s.wait22[1]-player.z)<8)
   if(i>=0){
@@ -4059,7 +4059,7 @@ function busTime22(dt){
   }
  }
  panel.hidden=!text
- if(text){$('station22').textContent=text;if(cmd!==X.button){$('cmd22').innerHTML=cmd;X.button=cmd}}
+ if(text){if(touch28)cmd=cmd.replace('>E ','>');$('station22').textContent=text;if(cmd!==X.button){$('cmd22').innerHTML=cmd;X.button=cmd}}
  if(tab20==='生活'&&$('stops22'))for(let [i,b] of [...$('stops22').children].entries())b.lastChild.textContent=etaLabel22(i)
 }
 function cycle22(){
