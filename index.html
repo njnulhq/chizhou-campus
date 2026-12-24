@@ -98,9 +98,9 @@ button.on,button:hover{color:white;background:#136958}footer{bottom:21px}
 let bytes28=0
 const touch28=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches
 if(touch28)document.documentElement.classList.add('mobile28')
-function load28(n){bytes28+=n;let progress=Math.min(100,Math.floor(bytes28*100/20129948));document.getElementById('bar28').style.width=progress+'%';document.getElementById('state28').textContent=progress===100?'正在生成三维场景…':'加载校园模型　'+progress+'%'}
+function load28(n){bytes28+=n;let progress=Math.min(100,Math.floor(bytes28*100/20716805));document.getElementById('bar28').style.width=progress+'%';document.getElementById('state28').textContent=progress===100?'正在生成三维场景…':'加载校园模型　'+progress+'%'}
 function fail28(msg){if(!document.getElementById('state28'))return;document.getElementById('state28').textContent=typeof DecompressionStream==='undefined'?'请使用新版 Safari、Chrome 或 Edge 打开':String(msg||'加载未完成，请检查网络或浏览器的 WebGL 支持').slice(0,95);document.getElementById('retry28').hidden=false}
 window.addEventListener('error',()=>fail28())
 </script>
 
-<link rel="stylesheet" href="mobile.css?v=c2eba946e580"><script defer src="three.min.js?v=675d4867df63" onerror="fail28()"></script><script defer src="campus.js?v=37d1b3f1c615" onerror="fail28()"></script></html>
+<link rel="stylesheet" href="mobile.css?v=c2eba946e580"><script defer src="three.min.js?v=675d4867df63" onerror="fail28()"></script><script defer src="campus.js?v=5c9911262d78" onerror="fail28()"></script></html>
